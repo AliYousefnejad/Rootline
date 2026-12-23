@@ -1,4 +1,4 @@
-# Rootline: Product Requirements (draft 1)
+# Rootline: Product Requirements
 
 ## Problem
 Developers and maintainers check several tools (Sentry, Grafana, Graylog, Laravel Telescope) to find problems. Errors pile up, sometimes unnoticed for about two weeks. For each one they then search the codebase, work out the architecture, find the root cause, fix it and merge.
@@ -18,7 +18,7 @@ Make that work easier: notice a problem early, and arrive at the relevant code w
 ## Notifications
 - Telegram first.
 - Channels are configurable: adding a channel's settings is enough for notifications to go there too, with no code change.
-- Proposed default, not yet confirmed: notify on a new incident, a regression or a sudden spike, not on every repeat.
+- Notify on a new incident and on a regression, not on every repeat. Sudden spikes follow in stage 2.
 
 ## Success measures
 - From opening an incident to seeing the suspect file and line: under 2 minutes.
@@ -29,9 +29,10 @@ Make that work easier: notice a problem early, and arrive at the relevant code w
 - It does not replace Sentry, Grafana or Graylog: it does not collect metrics or store all logs.
 - It never merges or deploys code, and never changes production.
 
-## Stage 1 scope (proposed)
-One error source (Sentry), any git repository (GitHub, GitLab, including self-hosted, or a plain git server), one environment. Telegram notifications. No AI.
+## Stage 1 scope
+One error source (Sentry), any git repository (GitHub, GitLab, including self-hosted, or a plain git server), any number of environments. Telegram, Slack and generic webhook notifications. No AI.
 
 ## Open questions
-- Which error source comes first?
-- Who receives the notifications for each project?
+- Which error source comes after Sentry?
+- Should each project choose its own notification channels? Today every channel gets everything.
+- The success measures have not been measured on real projects yet.

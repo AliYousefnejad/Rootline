@@ -8,14 +8,13 @@ Researched 2026-12-23. "Docs" items come from the linked page. "Our rule" items 
 | Rust | 1.100.1, edition 2024 | [blog](https://blog.rust-lang.org/), [edition guide](https://doc.rust-lang.org/edition-guide/rust-2024/index.html) |
 | tokio | 1.55.0 | [docs.rs](https://docs.rs/crate/tokio/latest) |
 | axum | 0.8.9 | [docs.rs](https://docs.rs/crate/axum/latest) |
-| sqlx | 0.9.1 | [docs.rs](https://docs.rs/crate/sqlx/latest) |
 | serde | 1.0.230 | [docs.rs](https://docs.rs/crate/serde/latest) |
 | tracing | 0.1.45 | [docs.rs](https://docs.rs/crate/tracing/latest) |
 | secrecy | 0.10.3 | [docs.rs](https://docs.rs/secrecy/latest/secrecy/) |
 
 ## Workspace
 - Docs ([Cargo workspaces](https://doc.rust-lang.org/cargo/reference/workspaces.html)): members share one `Cargo.lock`; use a flat `crates/*` layout; a virtual manifest must set `resolver`; `[workspace.dependencies]` and `[workspace.lints]` are inherited.
-- Our rule: `resolver = "3"`, one crate per module, thin binaries, `unsafe_code = "forbid"`.
+- Our rule: `resolver = "3"`, a crate for each part that needs neither database nor web, `unsafe_code = "forbid"`.
 
 ## Errors
 - Docs ([Rust Book](https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html)): return `Result` by default; `unwrap`/`expect` suit tests and cases known to be valid.
@@ -32,13 +31,11 @@ Researched 2026-12-23. "Docs" items come from the linked page. "Our rule" items 
 ## Async and shutdown
 - Docs ([shutdown](https://tokio.rs/tokio/topics/shutdown)): detect shutdown, signal tasks (`CancellationToken`), wait for them (`TaskTracker`).
 - Docs ([spawn_blocking](https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html)): blocking tasks cannot be aborted; use a dedicated thread for long-running loops; limit CPU-bound work.
-- Our rule: the worker loop is async; git calls use `spawn_blocking` with a semaphore.
+- Our rule: no blocking calls. Git runs as a child process with a timeout.
 
 ## Database
-- Docs ([query!](https://docs.rs/sqlx/latest/sqlx/macro.query.html)): commit `.sqlx` from `cargo sqlx prepare` and check it in CI; nullability of bind parameters is not checked at compile time.
-- Docs ([migrations](https://docs.rs/sqlx/latest/sqlx/migrate/index.html)): files are `<VERSION>_<DESCRIPTION>.sql`.
-- Docs ([SELECT](https://www.postgresql.org/docs/current/sql-select.html)): `SKIP LOCKED` suits queue-like tables, not general reads.
-- Our rule: claim jobs in a short transaction with a lease, so a crashed worker's job is reclaimed.
+- Docs ([SELECT](https://www.postgresql.org/docs/current/sql-select.html)): `SKIP LOCKED` suits queue-like tables, not general reads. Loco's queue uses it.
+- See [Loco](#loco) for the ORM and migrations.
 
 ## Logging and secrets
 - Docs ([tracing](https://docs.rs/crate/tracing/latest)): libraries do not set the global subscriber; in async code use `#[instrument]`, not `Span::enter`.
@@ -47,7 +44,7 @@ Researched 2026-12-23. "Docs" items come from the linked page. "Our rule" items 
 
 ## Dependencies
 - Docs ([cargo-audit](https://github.com/rustsec/rustsec/tree/main/cargo-audit)): `cargo audit` reports known vulnerabilities.
-- Our rule: run it in CI.
+- Our rule: run it before every release. It is not part of CI yet.
 
 ## Loco
 Version 1.4.0, edition 2024, minimum Rust 1.94 ([Cargo.toml](https://docs.rs/crate/loco-rs/latest/source/Cargo.toml)).
@@ -56,27 +53,29 @@ Version 1.4.0, edition 2024, minimum Rust 1.94 ([Cargo.toml](https://docs.rs/cra
 - Docs ([database how-to](https://loco.rs/docs/how-to/add-a-database/)): models in `src/models/`; `_entities/` is generated, never edit it; migrations live in a sibling `migration` crate.
 - Docs ([workers](https://loco.rs/docs/how-to/add-worker/)): workers in `src/workers/`.
 - Docs ([configuration](https://loco.rs/docs/reference/configuration/)): YAML in `config/`; read secrets with `get_env`; set `LOCO_ENV=production`.
-- Our rule: one Loco app with a folder per module. Split into crates only if needed (the docs describe no modular pattern).
+- Our rule: follow Loco's folders in the app, and keep self-contained parts in `crates/`.
 
 ### Database
-- The ORM is SeaORM 2.0, so use it instead of direct `sqlx` queries. The `.sqlx` rule above does not apply.
+- The ORM is SeaORM 2.0. Entities are generated from the database.
 - Docs ([deploy](https://loco.rs/docs/how-to/deploy/)): run `cargo loco db migrate` as a release step; no auto-migrate with several instances.
-- Our rule: partial unique indexes and upserts may need raw SQL. Not yet verified.
+- Our rule: migrations are plain SQL. The upsert on the partial unique index is raw SQL with bound parameters; the rest uses SeaORM.
 
 ### Background jobs
 - Docs ([queue backends](https://loco.rs/docs/how-to/choose-queue-backend/), [model](https://loco.rs/docs/explanation/background-processing-model/)): the Postgres queue uses table `pg_loco_queue` and `SKIP LOCKED`.
 - Reclaiming jobs from a crashed worker is off unless `queue.reaper.age_minutes` is set. Cleanup needs `queue.retention`.
-- Not documented in the pages read: automatic retry and backoff, unique jobs, enqueueing inside your own transaction.
+- From the reference shipped with Loco (`rust/.agents/skills/loco/`): `perform_later_unique` collapses equal jobs while one is waiting; `max_retries()` and `retry_backoff()` control retries, and the default is no retry.
+- Queueing inside your own transaction is not offered.
 - Our rule: jobs are idempotent; enqueue after commit; a scheduled sweep re-enqueues signals left unprocessed.
 
 ### Webhooks
 - Docs ([verify webhooks](https://loco.rs/docs/how-to/verify-webhooks/)): `SignedWebhook` checks the raw body in constant time, must be the last extractor, and answers 401 on a bad signature.
-- Our rule: check that Sentry's header and format fit it; otherwise verify the raw bytes ourselves.
+- Our rule: we verify the raw bytes ourselves in `crates/signal`, because each project has its own secret, while `SignedWebhook` reads one secret per source.
+- Docs ([Sentry](https://docs.sentry.io/organization/integrations/integration-platform/webhooks/)): `Sentry-Hook-Signature` is the hex HMAC-SHA256 of the raw body with the Client Secret; answer within 1 second.
 
 ### Errors, testing, scheduler
 - Docs ([errors](https://loco.rs/docs/how-to/handle-errors/)): return `loco_rs::Result`.
 - Docs ([request tests](https://loco.rs/docs/how-to/request-tests/)): use the `testing` feature; `ForegroundBlocking` workers in test config.
 - Docs ([scheduler](https://loco.rs/docs/how-to/schedule-jobs/)): schedules are in UTC. Our rule: run one scheduler process.
 
-## Not yet researched
-Verify before writing the related code: Sentry's webhook signature, the HTTP client for Telegram, the git library, SeaORM raw SQL and transactions.
+## Not verified
+- The environment field and the order of stack frames are not described in Sentry's documentation. `crates/signal` assumes oldest frame first. Check with a real event.

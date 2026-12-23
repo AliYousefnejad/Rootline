@@ -1,4 +1,4 @@
-# Rootline: Data Model, stage 1 (PostgreSQL, draft 1)
+# Rootline: Data Model (PostgreSQL)
 
 ```mermaid
 erDiagram
@@ -14,8 +14,11 @@ erDiagram
     text name UK
     text repo_url
     text git_host
+    text git_username
     text git_credential_ref
     text ingest_secret_ref
+    text deploy_token_ref
+    timestamptz created_at
   }
   deployments {
     bigint id PK
@@ -39,6 +42,7 @@ erDiagram
     timestamptz resolved_at
     text fix_commit_sha
     bigint regression_of FK
+    jsonb evidence
   }
   signals {
     bigint id PK
@@ -47,11 +51,12 @@ erDiagram
     text source
     text external_id
     text environment
-    text release_sha
+    jsonb payload
     text commit_sha
     text commit_confidence
-    jsonb payload
+    jsonb commit_candidates
     timestamptz occurred_at
+    timestamptz received_at
     timestamptz processed_at
   }
   notifications {
@@ -61,22 +66,29 @@ erDiagram
     text reason
     text status
     int attempts
+    text last_error
+    timestamptz created_at
     timestamptz sent_at
   }
 ```
 
-## Constraints and indexes
+## The indexes that matter
 ```sql
+-- At most one open incident per bug.
 CREATE UNIQUE INDEX incidents_one_open
   ON incidents (project_id, environment, fingerprint) WHERE status = 'open';
+-- A webhook delivered twice is stored once.
 CREATE UNIQUE INDEX signals_once ON signals (project_id, source, external_id);
-CREATE INDEX signals_by_incident ON signals (incident_id, occurred_at DESC);
-CREATE INDEX deployments_by_time ON deployments (project_id, environment, started_at DESC);
-CREATE INDEX signals_unprocessed ON signals (id) WHERE processed_at IS NULL;
+-- One message per incident and channel.
+UNIQUE (incident_id, channel)  -- on notifications
 ```
+The full schema is in [`rust/migration/src`](../rust/migration/src).
 
 ## Notes
+- `*_ref` columns hold the **name** of a secret in the config, never the secret.
+- `signals.payload` is the masked, reduced signal, not the raw webhook.
+- `signals.commit_candidates` holds both commits when the commit is ambiguous.
 - `signals.incident_id` is empty until the worker processes the signal.
-- Every signal is stored at first, so retries stay safe. A retention job trims old payloads later.
+- Signals are deleted after `signal_retention_days` (90). Incidents keep their count.
+- `users` is only for signing in and has no relations.
 - The job queue tables belong to the framework and are not modelled here.
-- Channel settings live in configuration, not in the database.
