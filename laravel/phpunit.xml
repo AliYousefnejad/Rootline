@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="LOG_CHANNEL" value="null"/>
+        <env name="DB_CONNECTION" value="pgsql"/>
+        <env name="DB_DATABASE" value="rootline_laravel_test"/>
+        <env name="GIT_DIR_PATH" value="storage/framework/testing/git"/>
+        <env name="ALLOW_LOCAL_REPOS" value="true"/>
+        <env name="ROOTLINE_SECRET_TEST_INGEST" value="test-ingest-secret"/>
+        <env name="ROOTLINE_SECRET_TEST_DEPLOY" value="test-deploy-token"/>
+        <env name="ROOTLINE_SECRET_TEST_PUSH" value="test-push-token"/>
+        <env name="AI_MODEL" value=""/>
+        <env name="TELEGRAM_BOT_TOKEN" value=""/>
+        <env name="SLACK_WEBHOOK_URL" value=""/>
+        <env name="NOTIFY_WEBHOOK_URL" value=""/>
+        <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+    </php>
+</phpunit>

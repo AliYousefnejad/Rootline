@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Runs the server, three workers and the scheduler. Ctrl+C stops them all.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if ! command -v php >/dev/null; then
+  echo "PHP is not installed. See laravel/README.md." >&2
+  exit 1
+fi
+if [ ! -f .env ] || [ ! -d vendor ]; then
+  echo "Run this first: composer setup" >&2
+  exit 1
+fi
+
+# Reset the traps first, because `kill 0` also signals this script.
+trap 'trap - EXIT INT TERM; kill 0' EXIT INT TERM
+export PHP_CLI_SERVER_WORKERS=${PHP_CLI_SERVER_WORKERS:-8}
+php artisan queue:work --quiet &
+php artisan queue:work --quiet &
+php artisan queue:work fixes --queue=fixes --quiet &
+php artisan schedule:work --quiet &
+php artisan serve --port="${PORT:-5150}" --no-reload
