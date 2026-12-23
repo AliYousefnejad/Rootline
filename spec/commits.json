@@ -1,0 +1,12 @@
+[
+  {"name": "no deployments", "deployments": [], "at": 5, "output": ["unknown"]},
+  {"name": "one is live", "deployments": [["old", 0, 1, "succeeded"], ["new", 10, 12, "succeeded"]], "at": 5, "output": ["inferred", "old"]},
+  {"name": "live from the moment it finished", "deployments": [["old", 0, 1, "succeeded"], ["new", 10, 12, "succeeded"]], "at": 12, "output": ["inferred", "new"]},
+  {"name": "inside a deploy window", "deployments": [["old", 0, 1, "succeeded"], ["new", 10, 12, "succeeded"]], "at": 11, "output": ["ambiguous", "old", "new"]},
+  {"name": "never reported as finished", "deployments": [["old", 0, 1, "succeeded"], ["new", 10, null, "started"]], "at": 500, "output": ["ambiguous", "old", "new"]},
+  {"name": "failed deploy leaves the old code live", "deployments": [["old", 0, 1, "succeeded"], ["bad", 10, 12, "failed"]], "at": 13, "output": ["inferred", "old"]},
+  {"name": "rollback is a newer deployment", "deployments": [["old", 0, 1, "succeeded"], ["new", 10, 12, "succeeded"], ["old", 20, 21, "succeeded"]], "at": 30, "output": ["inferred", "old"]},
+  {"name": "lost report ends with the next deploy", "deployments": [["old", 0, 1, "succeeded"], ["lost", 10, null, "started"], ["new", 20, 21, "succeeded"]], "at": 30, "output": ["inferred", "new"]},
+  {"name": "first ever deploy still running", "deployments": [["first", 0, null, "started"]], "at": 1, "output": ["ambiguous", "first"]},
+  {"name": "redeploying the same commit", "deployments": [["same", 0, 1, "succeeded"], ["same", 10, null, "started"]], "at": 11, "output": ["inferred", "same"]}
+]

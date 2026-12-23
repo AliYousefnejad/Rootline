@@ -181,104 +181,41 @@ pub fn is_full_sha(value: &str) -> bool {
 mod tests {
     use super::*;
 
+    /// The cases live in `/spec`, because every version of Rootline must pass them. A deployment
+    /// is `[commit, start, end, status]`, with times in minutes.
+    #[derive(Deserialize)]
+    struct Case {
+        name: String,
+        deployments: Vec<(String, i64, Option<i64>, String)>,
+        at: i64,
+        output: Vec<String>,
+    }
+
     fn time(minute: i64) -> DateTime<Utc> {
         DateTime::from_timestamp(1_800_000_000 + minute * 60, 0).unwrap()
     }
 
-    fn deploy(id: i64, sha: &str, started: i64, finished: Option<i64>, status: &str) -> Model {
-        Model {
-            id,
-            project_id: 1,
-            environment: "production".into(),
-            commit_sha: sha.into(),
-            status: status.into(),
-            started_at: time(started).into(),
-            finished_at: finished.map(|m| time(m).into()),
+    #[test]
+    fn spec() {
+        let cases: Vec<Case> =
+            serde_json::from_str(include_str!("../../../spec/commits.json")).unwrap();
+        for case in cases {
+            let deployments: Vec<Model> = (1..)
+                .zip(case.deployments)
+                .map(|(id, (sha, started, finished, status))| Model {
+                    id,
+                    project_id: 1,
+                    environment: "production".into(),
+                    commit_sha: sha,
+                    status,
+                    started_at: time(started).into(),
+                    finished_at: finished.map(|minute| time(minute).into()),
+                })
+                .collect();
+            let guess = guess_commit(&deployments, time(case.at));
+            let mut output = vec![guess.confidence().to_string()];
+            output.extend(guess.candidates());
+            assert_eq!(output, case.output, "{}", case.name);
         }
-    }
-
-    #[test]
-    fn unknown_without_deployments() {
-        assert_eq!(guess_commit(&[], time(5)), CommitGuess::Unknown);
-    }
-
-    #[test]
-    fn inferred_when_one_is_live() {
-        let d = [
-            deploy(1, "old", 0, Some(1), "succeeded"),
-            deploy(2, "new", 10, Some(12), "succeeded"),
-        ];
-        assert_eq!(
-            guess_commit(&d, time(5)),
-            CommitGuess::Inferred("old".into())
-        );
-        assert_eq!(
-            guess_commit(&d, time(12)),
-            CommitGuess::Inferred("new".into())
-        );
-    }
-
-    #[test]
-    fn ambiguous_inside_a_deploy_window() {
-        let d = [
-            deploy(1, "old", 0, Some(1), "succeeded"),
-            deploy(2, "new", 10, Some(12), "succeeded"),
-        ];
-        assert_eq!(
-            guess_commit(&d, time(11)),
-            CommitGuess::Ambiguous(vec!["old".into(), "new".into()])
-        );
-        let unfinished = [d[0].clone(), deploy(2, "new", 10, None, "started")];
-        assert_eq!(
-            guess_commit(&unfinished, time(500)),
-            CommitGuess::Ambiguous(vec!["old".into(), "new".into()])
-        );
-    }
-
-    #[test]
-    fn failed_deploy_leaves_the_old_code_live() {
-        let d = [
-            deploy(1, "old", 0, Some(1), "succeeded"),
-            deploy(2, "bad", 10, Some(12), "failed"),
-        ];
-        assert_eq!(
-            guess_commit(&d, time(13)),
-            CommitGuess::Inferred("old".into())
-        );
-    }
-
-    #[test]
-    fn rollback_is_just_a_newer_deployment() {
-        let d = [
-            deploy(1, "old", 0, Some(1), "succeeded"),
-            deploy(2, "new", 10, Some(12), "succeeded"),
-            deploy(3, "old", 20, Some(21), "succeeded"),
-        ];
-        assert_eq!(
-            guess_commit(&d, time(30)),
-            CommitGuess::Inferred("old".into())
-        );
-    }
-
-    #[test]
-    fn a_lost_finish_report_ends_with_the_next_deploy() {
-        let d = [
-            deploy(1, "old", 0, Some(1), "succeeded"),
-            deploy(2, "lost", 10, None, "started"),
-            deploy(3, "new", 20, Some(21), "succeeded"),
-        ];
-        assert_eq!(
-            guess_commit(&d, time(30)),
-            CommitGuess::Inferred("new".into())
-        );
-    }
-
-    #[test]
-    fn first_ever_deploy_is_ambiguous_while_running() {
-        let d = [deploy(1, "first", 0, None, "started")];
-        assert_eq!(
-            guess_commit(&d, time(1)),
-            CommitGuess::Ambiguous(vec!["first".into()])
-        );
     }
 }

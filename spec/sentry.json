@@ -1,0 +1,2058 @@
+[
+  {
+    "input": {
+      "body": {
+        "action": "triggered",
+        "actor": {
+          "id": "sentry",
+          "name": "Sentry",
+          "type": "application"
+        },
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123000Z",
+            "event_id": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "abs_path": "/var/www/html/public/index.php",
+                        "filename": "/public/index.php",
+                        "function": null,
+                        "in_app": true,
+                        "lineno": 20,
+                        "module": null
+                      },
+                      {
+                        "abs_path": "/var/www/html/app/Http/Controllers/OrderController.php",
+                        "filename": "/app/Http/Controllers/OrderController.php",
+                        "function": "App\\Http\\Controllers\\OrderController::store",
+                        "in_app": true,
+                        "lineno": 31,
+                        "module": null
+                      },
+                      {
+                        "abs_path": "/var/www/html/app/Services/OrderService.php",
+                        "filename": "/app/Services/OrderService.php",
+                        "function": "App\\Services\\OrderService::create",
+                        "in_app": true,
+                        "lineno": 58,
+                        "module": null
+                      },
+                      {
+                        "abs_path": "/var/www/html/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+                        "filename": "/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+                        "function": "Illuminate\\Database\\Connection::runQueryCallback",
+                        "in_app": false,
+                        "lineno": 825,
+                        "module": null
+                      }
+                    ]
+                  },
+                  "type": "Illuminate\\Database\\QueryException",
+                  "value": "SQLSTATE[23505]: Unique violation: Key (email)=(jane@example.com) already exists"
+                }
+              ]
+            },
+            "platform": "php",
+            "project": 1,
+            "release": "shop@1.4.0",
+            "tags": [
+              [
+                "environment",
+                "staging"
+              ],
+              [
+                "level",
+                "error"
+              ],
+              [
+                "server_name",
+                null
+              ]
+            ],
+            "timestamp": 1768473000.123,
+            "title": "Illuminate\\Database\\QueryException: SQLSTATE[23505]: Unique violation: Key (email)=(jane@example.com) already exists",
+            "web_url": "https://sentry.example.com/organizations/example/issues/1/events/0a1b2c3d4e5f60718293a4b5c6d7e8f9/"
+          },
+          "triggered_rule": "Every new error"
+        },
+        "installation": {
+          "uuid": "00000000-0000-4000-8000-000000000000"
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "sentry_event_alert",
+    "output": {
+      "environment": "staging",
+      "exception_type": "Illuminate\\Database\\QueryException",
+      "external_id": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+      "fingerprint": "a53c2ec969275cd2d9d9e1c60e4720729ef47acd913e91ef494e40ddf4cf7197",
+      "frames": [
+        {
+          "file": "/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+          "function": "Illuminate\\Database\\Connection::runQueryCallback",
+          "in_app": false,
+          "line": 825
+        },
+        {
+          "file": "/app/Services/OrderService.php",
+          "function": "App\\Services\\OrderService::create",
+          "in_app": true,
+          "line": 58
+        },
+        {
+          "file": "/app/Http/Controllers/OrderController.php",
+          "function": "App\\Http\\Controllers\\OrderController::store",
+          "in_app": true,
+          "line": 31
+        },
+        {
+          "file": "/public/index.php",
+          "function": null,
+          "in_app": true,
+          "line": 20
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": "shop@1.4.0",
+      "suspect": {
+        "file": "/app/Services/OrderService.php",
+        "function": "App\\Services\\OrderService::create",
+        "in_app": true,
+        "line": 58
+      },
+      "title": "Illuminate\\Database\\QueryException: SQLSTATE[23505]: Unique violation: Key (email)=([masked]) already exists",
+      "url": "https://sentry.example.com/organizations/example/issues/1/events/0a1b2c3d4e5f60718293a4b5c6d7e8f9/"
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "action": "created",
+        "actor": {
+          "id": "sentry",
+          "name": "Sentry",
+          "type": "application"
+        },
+        "data": {
+          "error": {
+            "event_id": "ffeeddccbbaa99887766554433221100",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "abs_path": "/srv/shop/gateway.py",
+                        "filename": "shop/gateway.py",
+                        "function": "charge",
+                        "in_app": true,
+                        "lineno": 12,
+                        "module": null
+                      }
+                    ]
+                  },
+                  "type": "TimeoutError",
+                  "value": "gateway timed out"
+                },
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "abs_path": "/srv/shop/views.py",
+                        "filename": "shop/views.py",
+                        "function": "checkout",
+                        "in_app": true,
+                        "lineno": 44,
+                        "module": null
+                      },
+                      {
+                        "abs_path": "/srv/shop/checkout.py",
+                        "filename": "shop/checkout.py",
+                        "function": "pay",
+                        "in_app": true,
+                        "lineno": 27,
+                        "module": null
+                      }
+                    ]
+                  },
+                  "type": "CheckoutError",
+                  "value": "payment failed"
+                }
+              ]
+            },
+            "platform": "python",
+            "project": 2,
+            "release": {
+              "version": "2026.1.0"
+            },
+            "tags": [
+              [
+                "level",
+                "error"
+              ]
+            ],
+            "timestamp": 1768473000.5,
+            "title": "CheckoutError: payment failed",
+            "web_url": "https://sentry.example.com/organizations/example/issues/2/"
+          }
+        },
+        "installation": {
+          "uuid": "00000000-0000-4000-8000-000000000000"
+        }
+      },
+      "resource": "error"
+    },
+    "name": "sentry_error",
+    "output": {
+      "environment": "production",
+      "exception_type": "CheckoutError",
+      "external_id": "ffeeddccbbaa99887766554433221100",
+      "fingerprint": "c8b2e560901f3ed9634859432b0ed8960e27ce43b9bbfb1decd6ea1b95881c53",
+      "frames": [
+        {
+          "file": "shop/checkout.py",
+          "function": "pay",
+          "in_app": true,
+          "line": 27
+        },
+        {
+          "file": "shop/views.py",
+          "function": "checkout",
+          "in_app": true,
+          "line": 44
+        }
+      ],
+      "occurred_at": 1768473000500,
+      "release": "2026.1.0",
+      "suspect": {
+        "file": "shop/checkout.py",
+        "function": "pay",
+        "in_app": true,
+        "line": 27
+      },
+      "title": "CheckoutError: payment failed",
+      "url": "https://sentry.example.com/organizations/example/issues/2/"
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "app/Order.php",
+                        "function": "total",
+                        "in_app": true,
+                        "lineno": 99
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "path app/Order.php",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "23077a7ba01ba187cf51a47539bdf8d5020db70da791c842d2fe9598b6b72bae",
+      "frames": [
+        {
+          "file": "app/Order.php",
+          "function": "total",
+          "in_app": true,
+          "line": 99
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "app/Order.php",
+        "function": "total",
+        "in_app": true,
+        "line": 99
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "/var/www/releases/20260101120000/app/Order.php",
+                        "function": "total",
+                        "in_app": true,
+                        "lineno": 99
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "path /var/www/releases/20260101120000/app/Order.php",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "23077a7ba01ba187cf51a47539bdf8d5020db70da791c842d2fe9598b6b72bae",
+      "frames": [
+        {
+          "file": "/var/www/releases/20260101120000/app/Order.php",
+          "function": "total",
+          "in_app": true,
+          "line": 99
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "/var/www/releases/20260101120000/app/Order.php",
+        "function": "total",
+        "in_app": true,
+        "line": 99
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "/srv/releases/57/app/Order.php",
+                        "function": "total",
+                        "in_app": true,
+                        "lineno": 99
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "path /srv/releases/57/app/Order.php",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "23077a7ba01ba187cf51a47539bdf8d5020db70da791c842d2fe9598b6b72bae",
+      "frames": [
+        {
+          "file": "/srv/releases/57/app/Order.php",
+          "function": "total",
+          "in_app": true,
+          "line": 99
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "/srv/releases/57/app/Order.php",
+        "function": "total",
+        "in_app": true,
+        "line": 99
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "/srv/releases/v1.4.0/app/Order.php",
+                        "function": "total",
+                        "in_app": true,
+                        "lineno": 99
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "path /srv/releases/v1.4.0/app/Order.php",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "23077a7ba01ba187cf51a47539bdf8d5020db70da791c842d2fe9598b6b72bae",
+      "frames": [
+        {
+          "file": "/srv/releases/v1.4.0/app/Order.php",
+          "function": "total",
+          "in_app": true,
+          "line": 99
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "/srv/releases/v1.4.0/app/Order.php",
+        "function": "total",
+        "in_app": true,
+        "line": 99
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "/srv/releases/3f2a9c1b7d/app/Order.php",
+                        "function": "total",
+                        "in_app": true,
+                        "lineno": 99
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "path /srv/releases/3f2a9c1b7d/app/Order.php",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "23077a7ba01ba187cf51a47539bdf8d5020db70da791c842d2fe9598b6b72bae",
+      "frames": [
+        {
+          "file": "/srv/releases/3f2a9c1b7d/app/Order.php",
+          "function": "total",
+          "in_app": true,
+          "line": 99
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "/srv/releases/3f2a9c1b7d/app/Order.php",
+        "function": "total",
+        "in_app": true,
+        "line": 99
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "app/releases/notes/a.php",
+                        "function": "total",
+                        "in_app": true,
+                        "lineno": 99
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "path app/releases/notes/a.php",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "42ceb2448930528f617bcf0f6b88c6d61399b58a268e41c74efa3240ee678d69",
+      "frames": [
+        {
+          "file": "app/releases/notes/a.php",
+          "function": "total",
+          "in_app": true,
+          "line": 99
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "app/releases/notes/a.php",
+        "function": "total",
+        "in_app": true,
+        "line": 99
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "C:\\srv\\releases\\9\\app\\Order.php",
+                        "function": "total",
+                        "in_app": true,
+                        "lineno": 99
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "path C:\\srv\\releases\\9\\app\\Order.php",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "db1c067afc7ff2dc5a0eaed1bfeaf15b91d1b517901987501391750f55a2444b",
+      "frames": [
+        {
+          "file": "C:\\srv\\releases\\9\\app\\Order.php",
+          "function": "total",
+          "in_app": true,
+          "line": 99
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "C:\\srv\\releases\\9\\app\\Order.php",
+        "function": "total",
+        "in_app": true,
+        "line": 99
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "app/Order.php",
+                        "function": "{closure:App\\Sync::handle():42}",
+                        "in_app": true,
+                        "lineno": 10
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "function {closure:App\\Sync::handle():42}",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "4d17b632375ea5469b3945e21ee91bc9e09d66a108a5a76f353e49bd619fcc1c",
+      "frames": [
+        {
+          "file": "app/Order.php",
+          "function": "{closure:App\\Sync::handle():42}",
+          "in_app": true,
+          "line": 10
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "app/Order.php",
+        "function": "{closure:App\\Sync::handle():42}",
+        "in_app": true,
+        "line": 10
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "app/Order.php",
+                        "function": "{closure:App\\Sync::handle():57}",
+                        "in_app": true,
+                        "lineno": 10
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "function {closure:App\\Sync::handle():57}",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "4d17b632375ea5469b3945e21ee91bc9e09d66a108a5a76f353e49bd619fcc1c",
+      "frames": [
+        {
+          "file": "app/Order.php",
+          "function": "{closure:App\\Sync::handle():57}",
+          "in_app": true,
+          "line": 10
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "app/Order.php",
+        "function": "{closure:App\\Sync::handle():57}",
+        "in_app": true,
+        "line": 10
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "app/Order.php",
+                        "function": "{closure:/srv/releases/1/routes/web.php:3}",
+                        "in_app": true,
+                        "lineno": 10
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "function {closure:/srv/releases/1/routes/web.php:3}",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "18f8f40cb73ea576cc3a08cc3f999de530605eb5b727cbce6399a1eca158b061",
+      "frames": [
+        {
+          "file": "app/Order.php",
+          "function": "{closure:/srv/releases/1/routes/web.php:3}",
+          "in_app": true,
+          "line": 10
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "app/Order.php",
+        "function": "{closure:/srv/releases/1/routes/web.php:3}",
+        "in_app": true,
+        "line": 10
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "app/Order.php",
+                        "function": "{closure:/srv/releases/2/routes/web.php:8}",
+                        "in_app": true,
+                        "lineno": 10
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "function {closure:/srv/releases/2/routes/web.php:8}",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "18f8f40cb73ea576cc3a08cc3f999de530605eb5b727cbce6399a1eca158b061",
+      "frames": [
+        {
+          "file": "app/Order.php",
+          "function": "{closure:/srv/releases/2/routes/web.php:8}",
+          "in_app": true,
+          "line": 10
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "app/Order.php",
+        "function": "{closure:/srv/releases/2/routes/web.php:8}",
+        "in_app": true,
+        "line": 10
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "/v/vendor/a.php",
+                        "function": "run",
+                        "in_app": false,
+                        "lineno": 1
+                      },
+                      {
+                        "filename": "app/Order.php",
+                        "function": null,
+                        "in_app": true,
+                        "lineno": 10
+                      }
+                    ]
+                  },
+                  "type": "E",
+                  "value": "x"
+                }
+              ]
+            },
+            "title": "E: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "function None",
+    "output": {
+      "environment": "production",
+      "exception_type": "E",
+      "external_id": "1",
+      "fingerprint": "5cf57afc4e45056e65d1bd78755b2f56b3f14a4838e87a6eee9cf6a36121a108",
+      "frames": [
+        {
+          "file": "app/Order.php",
+          "function": null,
+          "in_app": true,
+          "line": 10
+        },
+        {
+          "file": "/v/vendor/a.php",
+          "function": "run",
+          "in_app": false,
+          "line": 1
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "app/Order.php",
+        "function": null,
+        "in_app": true,
+        "line": 10
+      },
+      "title": "E: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": "Order 1 of 'bob' failed: 3f2a9c1b"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: Order 1 of 'bob' failed: 3f2a9c1b",
+    "output": {
+      "environment": "production",
+      "exception_type": "Order 1 of 'bob' failed",
+      "external_id": "1",
+      "fingerprint": "f7f3065b2cecdf7e3b79315c502e0d2242726c786b8cf1192905253dc413fa18",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Order 1 of 'bob' failed: 3f2a9c1b",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": "Order 977 of 'al' failed: deadbeef01"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: Order 977 of 'al' failed: deadbeef01",
+    "output": {
+      "environment": "production",
+      "exception_type": "Order 977 of 'al' failed",
+      "external_id": "1",
+      "fingerprint": "f7f3065b2cecdf7e3b79315c502e0d2242726c786b8cf1192905253dc413fa18",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Order 977 of 'al' failed: deadbeef01",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": "can't read, won't stop"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: can't read, won't stop",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "6eb2bbcd5bd75623cff069370e07a3490bf2097db74dc3c7f82e0f84b5affc69",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "can't read, won't stop",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": "Timeout after 30s: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: Timeout after 30s: x",
+    "output": {
+      "environment": "production",
+      "exception_type": "Timeout after 30s",
+      "external_id": "1",
+      "fingerprint": "77dc30f88ee955ea2358238578736e5039f1aeb19e1f14a9ff3cd810862ffeb1",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Timeout after 30s: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": "Timeout after 45s: x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: Timeout after 45s: x",
+    "output": {
+      "environment": "production",
+      "exception_type": "Timeout after 45s",
+      "external_id": "1",
+      "fingerprint": "77dc30f88ee955ea2358238578736e5039f1aeb19e1f14a9ff3cd810862ffeb1",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Timeout after 45s: x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": "PaymentError: card declined"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: PaymentError: card declined",
+    "output": {
+      "environment": "production",
+      "exception_type": "PaymentError",
+      "external_id": "1",
+      "fingerprint": "e53e483fb14fcde8fca3e81714030fd72273cadb03e5da86af5863ecc997e59e",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "PaymentError: card declined",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": "Disk almost full"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: Disk almost full",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "3d454fa09d56db60e99ea4c8e8267a7d9b731b408ee5a79fd5393181dfc3b844",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Disk almost full",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": ": odd"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: : odd",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "ef131e5037bdc399ea8c6ee1f229ef55be9665bd5e4d69b32106be15664c9853",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": ": odd",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": "user 0195f1c2-1111-7abc-8def-0123456789ab gone 0xFF \"q\" `t`"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: user 0195f1c2-1111-7abc-8def-0123456789ab gone 0xFF \"q\" `t`",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "6b80350a24261f5a96d59f7665535f9a5b0630ca6fd36fcb865cdb9e81aec52c",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "user 0195f1c2-1111-7abc-8def-0123456789ab gone 0xFF \"q\" `t`",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "title": "é café 7"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "no trace: é café 7",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "dd8b48d7caa4e52871a6b940de12e98ae12887e2ffe39d140e1b52cf5fef207f",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "é café 7",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "tags": [
+              null,
+              [
+                "level",
+                null
+              ],
+              [
+                "environment",
+                "qa"
+              ]
+            ]
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "environment from tag pair",
+    "output": {
+      "environment": "qa",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "tags": [
+              {
+                "key": "environment",
+                "value": "qa"
+              }
+            ]
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "environment from tag object",
+    "output": {
+      "environment": "qa",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "environment": " dev ",
+            "event_id": "1",
+            "tags": [
+              [
+                "environment",
+                "qa"
+              ]
+            ]
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "environment field wins",
+    "output": {
+      "environment": "dev",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "release": {
+              "version": "v2"
+            }
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "release object",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": "v2",
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "release": "  ",
+            "web_url": "javascript:alert(1)"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "blank release, unsafe link",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "type": "A"
+                },
+                {
+                  "type": "B",
+                  "value": "b@example.com"
+                },
+                null
+              ]
+            }
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "title from exception",
+    "output": {
+      "environment": "production",
+      "exception_type": "B",
+      "external_id": "1",
+      "fingerprint": "404bcdfb9861faa921ca482331d05adfebbe73049765cb9294318cca6ad900fe",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "B: [masked]",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T12:30:00+02:00",
+            "event_id": "1"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "offset time",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000000,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "event_id": "1",
+            "timestamp": 1768473000.5
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "float time",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000500,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000",
+                        "function": "é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000"
+                      }
+                    ]
+                  },
+                  "type": "é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000"
+                }
+              ]
+            },
+            "release": "é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000",
+            "title": "é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000é\u0000"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "long text and NUL",
+    "output": {
+      "environment": "production",
+      "exception_type": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "external_id": "1",
+      "fingerprint": "93b375d6954de66611a2cb42628a143d33068ee875abc8849356b5008609ac7b",
+      "frames": [
+        {
+          "file": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+          "function": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+          "in_app": false,
+          "line": null
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "suspect": {
+        "file": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "function": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "in_app": false,
+        "line": null
+      },
+      "title": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "event_id": "1",
+            "exception": {
+              "values": [
+                {
+                  "stacktrace": {
+                    "frames": [
+                      null,
+                      {
+                        "function": "only"
+                      },
+                      {
+                        "lineno": -1,
+                        "module": "mod"
+                      },
+                      {
+                        "abs_path": "/abs.py",
+                        "filename": 5,
+                        "in_app": "yes",
+                        "lineno": 3.5
+                      },
+                      {}
+                    ]
+                  },
+                  "type": "X"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "odd frames",
+    "output": {
+      "environment": "production",
+      "exception_type": "X",
+      "external_id": "1",
+      "fingerprint": "057b28d3f57164fbea17f3820ebf4a537b3f098c7e117dd72d80ae9214db873f",
+      "frames": [
+        {
+          "file": "/abs.py",
+          "function": null,
+          "in_app": false,
+          "line": null
+        },
+        {
+          "file": "mod",
+          "function": null,
+          "in_app": false,
+          "line": null
+        },
+        {
+          "file": "<unknown>",
+          "function": "only",
+          "in_app": false,
+          "line": null
+        }
+      ],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": {
+        "file": "/abs.py",
+        "function": null,
+        "in_app": false,
+        "line": null
+      },
+      "title": "X",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "environment": null,
+            "event_id": "1",
+            "exception": null,
+            "release": null,
+            "tags": null,
+            "title": null,
+            "web_url": null
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "junk null",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "environment": 7,
+            "event_id": "1",
+            "exception": 7,
+            "release": 7,
+            "tags": 7,
+            "title": 7,
+            "web_url": 7
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "junk 7",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "environment": "x",
+            "event_id": "1",
+            "exception": "x",
+            "release": "x",
+            "tags": "x",
+            "title": "x",
+            "web_url": "x"
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "junk \"x\"",
+    "output": {
+      "environment": "x",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "7c304ad569669b3486d82989787f161f915553b6d8479df72b3e21ff2fa7707a",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": "x",
+      "suspect": null,
+      "title": "x",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "environment": [
+              null,
+              1
+            ],
+            "event_id": "1",
+            "exception": [
+              null,
+              1
+            ],
+            "release": [
+              null,
+              1
+            ],
+            "tags": [
+              null,
+              1
+            ],
+            "title": [
+              null,
+              1
+            ],
+            "web_url": [
+              null,
+              1
+            ]
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "junk [null, 1]",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "event": {
+            "datetime": "2026-01-15T10:30:00.123Z",
+            "environment": {
+              "a": 1
+            },
+            "event_id": "1",
+            "exception": {
+              "a": 1
+            },
+            "release": {
+              "a": 1
+            },
+            "tags": {
+              "a": 1
+            },
+            "title": {
+              "a": 1
+            },
+            "web_url": {
+              "a": 1
+            }
+          }
+        }
+      },
+      "resource": "event_alert"
+    },
+    "name": "junk {\"a\": 1}",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000123,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {},
+      "resource": "installation"
+    },
+    "name": "other resource",
+    "output": "ignored"
+  },
+  {
+    "input": {
+      "body": {
+        "data": {}
+      },
+      "resource": "error"
+    },
+    "name": "no event",
+    "output": "invalid"
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "error": {
+            "event_id": 5
+          }
+        }
+      },
+      "resource": "error"
+    },
+    "name": "numeric id",
+    "output": "invalid"
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "error": {
+            "event_id": " "
+          }
+        }
+      },
+      "resource": "error"
+    },
+    "name": "empty id",
+    "output": "invalid"
+  },
+  {
+    "input": {
+      "body": [],
+      "resource": "error"
+    },
+    "name": "not an object",
+    "output": "invalid"
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "error": {
+            "datetime": "2026-01-15T10:30:00Z",
+            "event_id": "a\u0000b",
+            "web_url": "https://e.example.com/\u0000x"
+          }
+        }
+      },
+      "resource": "error"
+    },
+    "name": "NUL in id and link",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "ab",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 1768473000000,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": "https://e.example.com/x"
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "error": {
+            "datetime": "2026-01-15T10:30:00Z",
+            "event_id": "\u0000"
+          }
+        }
+      },
+      "resource": "error"
+    },
+    "name": "id of only NUL",
+    "output": "invalid"
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "error": {
+            "datetime": "9999-12-31T23:59:59Z",
+            "event_id": "1"
+          }
+        }
+      },
+      "resource": "error"
+    },
+    "name": "last plausible time",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 253402300799000,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  },
+  {
+    "input": {
+      "body": {
+        "data": {
+          "error": {
+            "event_id": "1",
+            "timestamp": 0
+          }
+        }
+      },
+      "resource": "error"
+    },
+    "name": "first plausible time",
+    "output": {
+      "environment": "production",
+      "exception_type": "message",
+      "external_id": "1",
+      "fingerprint": "5c24616d46249a7d860a9d3ba3acbf18fe3437ce20f6378f250caf1302ddc2eb",
+      "frames": [],
+      "occurred_at": 0,
+      "release": null,
+      "suspect": null,
+      "title": "Untitled event",
+      "url": null
+    }
+  }
+]

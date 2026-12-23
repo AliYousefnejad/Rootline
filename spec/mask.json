@@ -1,0 +1,182 @@
+[
+  {
+    "input": "no user jane.doe+x@mail.example.com found",
+    "name": "no user jane.doe+x@mail.example.com foun",
+    "output": "no user [masked] found"
+  },
+  {
+    "input": "GET /?email=jane%40example.com",
+    "name": "GET /?email=jane%40example.com",
+    "output": "GET /?email=[masked]"
+  },
+  {
+    "input": "sent Bearer abc123def456 twice",
+    "name": "sent Bearer abc123def456 twice",
+    "output": "sent Bearer [masked] twice"
+  },
+  {
+    "input": "Basic dXNlcjpwYXNz rejected",
+    "name": "Basic dXNlcjpwYXNz rejected",
+    "output": "Basic [masked] rejected"
+  },
+  {
+    "input": "Authorization: Bearer abc.def",
+    "name": "Authorization: Bearer abc.def",
+    "output": "Authorization: [masked]"
+  },
+  {
+    "input": "bad eyJhbGciOi.eyJzdWIiOiIx.c2lnbmF0dXJl!",
+    "name": "bad eyJhbGciOi.eyJzdWIiOiIx.c2lnbmF0dXJl",
+    "output": "bad [masked]!"
+  },
+  {
+    "input": "password=hunter2 for bob",
+    "name": "password=hunter2 for bob",
+    "output": "password=[masked] for bob"
+  },
+  {
+    "input": "DB_PASSWORD: \"two words\" set",
+    "name": "DB_PASSWORD: \"two words\" set",
+    "output": "DB_PASSWORD: [masked] set"
+  },
+  {
+    "input": "{\"token\":\"a\\\"b\",\"id\":1}",
+    "name": "{\"token\":\"a\\\"b\",\"id\":1}",
+    "output": "{\"token\":[masked],\"id\":1}"
+  },
+  {
+    "input": "{\\\"secret\\\":\\\"a b\\\",\\\"id\\\":1}",
+    "name": "{\\\"secret\\\":\\\"a b\\\",\\\"id\\\":1}",
+    "output": "{\\\"secret\\\":[masked],\\\"id\\\":1}"
+  },
+  {
+    "input": "['api_key' => 'abc']",
+    "name": "['api_key' => 'abc']",
+    "output": "['api_key' => [masked]]"
+  },
+  {
+    "input": "password=\"cut off here",
+    "name": "password=\"cut off here",
+    "output": "password=[masked]"
+  },
+  {
+    "input": "/cb?access_token=abc&page=2",
+    "name": "/cb?access_token=abc&page=2",
+    "output": "/cb?access_token=[masked]&page=2"
+  },
+  {
+    "input": "postgres://app:p@ss@db.example.com/x",
+    "name": "postgres://app:p@ss@db.example.com/x",
+    "output": "postgres://[masked]@db.example.com/x"
+  },
+  {
+    "input": "https://tok3n@git.example.com/r",
+    "name": "https://tok3n@git.example.com/r",
+    "output": "https://[masked]@git.example.com/r"
+  },
+  {
+    "input": "card 4111 1111 1111 1111 declined",
+    "name": "card 4111 1111 1111 1111 declined",
+    "output": "card [masked] declined"
+  },
+  {
+    "input": "order 12 4111-1111-1111-1111",
+    "name": "order 12 4111-1111-1111-1111",
+    "output": "order [masked]"
+  },
+  {
+    "input": "connect 192.168.1.20:5432",
+    "name": "connect 192.168.1.20:5432",
+    "output": "connect [masked]:5432"
+  },
+  {
+    "input": "Illuminate\\Session\\TokenMismatchException: CSRF token mismatch.",
+    "name": "Illuminate\\Session\\TokenMismatchExceptio",
+    "output": "Illuminate\\Session\\TokenMismatchException: CSRF token mismatch."
+  },
+  {
+    "input": "App\\Models\\Order::total() on null in Order.php:142",
+    "name": "App\\Models\\Order::total() on null in Ord",
+    "output": "App\\Models\\Order::total() on null in Order.php:142"
+  },
+  {
+    "input": "Token::parse failed, token == null",
+    "name": "Token::parse failed, token == null",
+    "output": "Token::parse failed, token == null"
+  },
+  {
+    "input": "Basic authentication failed",
+    "name": "Basic authentication failed",
+    "output": "Basic authentication failed"
+  },
+  {
+    "input": "Unexpected token < in JSON at position 0",
+    "name": "Unexpected token < in JSON at position 0",
+    "output": "Unexpected token < in JSON at position 0"
+  },
+  {
+    "input": "release 3f2a9c1b7d4e5f60718293a4b5c6d7e8f9012345",
+    "name": "release 3f2a9c1b7d4e5f60718293a4b5c6d7e8",
+    "output": "release 3f2a9c1b7d4e5f60718293a4b5c6d7e8f9012345"
+  },
+  {
+    "input": "job 4111111111111112 took 1234567890 ms",
+    "name": "job 4111111111111112 took 1234567890 ms",
+    "output": "job 4111111111111112 took 1234567890 ms"
+  },
+  {
+    "input": "lodash@4.17.21 needs PHP 8.4.1",
+    "name": "lodash@4.17.21 needs PHP 8.4.1",
+    "output": "lodash@4.17.21 needs PHP 8.4.1"
+  },
+  {
+    "input": "https://example.com:8080/users/42?page=2",
+    "name": "https://example.com:8080/users/42?page=2",
+    "output": "https://example.com:8080/users/42?page=2"
+  },
+  {
+    "input": "unexpected token: foo",
+    "name": "unexpected token: foo",
+    "output": "unexpected token: [masked]"
+  },
+  {
+    "input": "کاربر ali@example.com پیدا نشد",
+    "name": "کاربر ali@example.com پیدا نشد",
+    "output": "کاربر [masked] پیدا نشد"
+  },
+  {
+    "input": "password = 'it\\'s' next",
+    "name": "password = 'it\\'s' next",
+    "output": "password = [masked] next"
+  },
+  {
+    "input": "PASSWD:x&y=1",
+    "name": "PASSWD:x&y=1",
+    "output": "PASSWD:[masked]&y=1"
+  },
+  {
+    "input": "",
+    "name": "",
+    "output": ""
+  },
+  {
+    "input": "ünï password: ß end",
+    "name": "ünï password: ß end",
+    "output": "ünï password: [masked] end"
+  },
+  {
+    "input": "password=\"two words\\",
+    "name": "password=\"two words\\",
+    "output": "password=[masked]"
+  },
+  {
+    "input": "secret='two words\\",
+    "name": "secret='two words\\",
+    "output": "secret=[masked]"
+  },
+  {
+    "input": "password=\"a\\\\\" next",
+    "name": "password=\"a\\\\\" next",
+    "output": "password=[masked] next"
+  }
+]
