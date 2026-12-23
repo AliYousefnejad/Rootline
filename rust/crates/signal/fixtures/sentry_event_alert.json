@@ -1,0 +1,82 @@
+{
+  "action": "triggered",
+  "installation": {
+    "uuid": "00000000-0000-4000-8000-000000000000"
+  },
+  "data": {
+    "triggered_rule": "Every new error",
+    "event": {
+      "event_id": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+      "project": 1,
+      "platform": "php",
+      "title": "Illuminate\\Database\\QueryException: SQLSTATE[23505]: Unique violation: Key (email)=(jane@example.com) already exists",
+      "release": "shop@1.4.0",
+      "datetime": "2026-01-15T10:30:00.123000Z",
+      "timestamp": 1768473000.123,
+      "web_url": "https://sentry.example.com/organizations/example/issues/1/events/0a1b2c3d4e5f60718293a4b5c6d7e8f9/",
+      "tags": [
+        [
+          "environment",
+          "staging"
+        ],
+        [
+          "level",
+          "error"
+        ],
+        [
+          "server_name",
+          null
+        ]
+      ],
+      "exception": {
+        "values": [
+          {
+            "type": "Illuminate\\Database\\QueryException",
+            "value": "SQLSTATE[23505]: Unique violation: Key (email)=(jane@example.com) already exists",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "/public/index.php",
+                  "abs_path": "/var/www/html/public/index.php",
+                  "function": null,
+                  "lineno": 20,
+                  "in_app": true,
+                  "module": null
+                },
+                {
+                  "filename": "/app/Http/Controllers/OrderController.php",
+                  "abs_path": "/var/www/html/app/Http/Controllers/OrderController.php",
+                  "function": "App\\Http\\Controllers\\OrderController::store",
+                  "lineno": 31,
+                  "in_app": true,
+                  "module": null
+                },
+                {
+                  "filename": "/app/Services/OrderService.php",
+                  "abs_path": "/var/www/html/app/Services/OrderService.php",
+                  "function": "App\\Services\\OrderService::create",
+                  "lineno": 58,
+                  "in_app": true,
+                  "module": null
+                },
+                {
+                  "filename": "/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+                  "abs_path": "/var/www/html/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+                  "function": "Illuminate\\Database\\Connection::runQueryCallback",
+                  "lineno": 825,
+                  "in_app": false,
+                  "module": null
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "actor": {
+    "type": "application",
+    "id": "sentry",
+    "name": "Sentry"
+  }
+}

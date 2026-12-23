@@ -1,0 +1,74 @@
+{
+  "action": "created",
+  "installation": {
+    "uuid": "00000000-0000-4000-8000-000000000000"
+  },
+  "data": {
+    "error": {
+      "event_id": "ffeeddccbbaa99887766554433221100",
+      "project": 2,
+      "platform": "python",
+      "title": "CheckoutError: payment failed",
+      "release": {
+        "version": "2026.1.0"
+      },
+      "timestamp": 1768473000.5,
+      "web_url": "https://sentry.example.com/organizations/example/issues/2/",
+      "tags": [
+        [
+          "level",
+          "error"
+        ]
+      ],
+      "exception": {
+        "values": [
+          {
+            "type": "TimeoutError",
+            "value": "gateway timed out",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "shop/gateway.py",
+                  "abs_path": "/srv/shop/gateway.py",
+                  "function": "charge",
+                  "lineno": 12,
+                  "in_app": true,
+                  "module": null
+                }
+              ]
+            }
+          },
+          {
+            "type": "CheckoutError",
+            "value": "payment failed",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "shop/views.py",
+                  "abs_path": "/srv/shop/views.py",
+                  "function": "checkout",
+                  "lineno": 44,
+                  "in_app": true,
+                  "module": null
+                },
+                {
+                  "filename": "shop/checkout.py",
+                  "abs_path": "/srv/shop/checkout.py",
+                  "function": "pay",
+                  "lineno": 27,
+                  "in_app": true,
+                  "module": null
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "actor": {
+    "type": "application",
+    "id": "sentry",
+    "name": "Sentry"
+  }
+}
