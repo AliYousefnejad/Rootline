@@ -23,7 +23,7 @@ jobs:
         ports: ["5432:5432"]
         options: --health-cmd "pg_isready -U rootline" --health-interval 2s --health-retries 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7 # older versions cannot read SHA-256 repositories
       # rustup reads the version from rust/rust-toolchain.toml
       - run: rustup show active-toolchain || rustup toolchain install
       - run: cargo fmt --all --check
