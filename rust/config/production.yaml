@@ -1,0 +1,79 @@
+# Production settings. Personal overrides go in config/production.local.yaml (ignored by git).
+# Reference: https://loco.rs/docs/reference/configuration/
+
+logger:
+  enable: true
+  pretty_backtrace: false
+  level: <%= get_env(name="LOG_LEVEL", default="info") %>
+  format: json
+
+server:
+  port: <%= get_env(name="PORT", default="5150") %>
+  binding: <%= get_env(name="BINDING", default="0.0.0.0") %>
+  # An https:// address also makes the session cookie "Secure".
+  host: <%= get_env(name="BASE_URL") %>
+  middlewares:
+    static:
+      enable: true
+      must_exist: true
+      folder:
+        uri: "/static"
+        path: "assets/static"
+      fallback: "assets/static/404.html"
+    # Refuses form posts that come from another site.
+    forgery_protection:
+      enable: true
+      exempt:
+        - /api/
+
+workers:
+  # Jobs are saved in PostgreSQL and run by a worker process.
+  mode: BackgroundQueue
+
+queue:
+  kind: Postgres
+  uri: <%= get_env(name="DATABASE_URL") %>
+  dangerously_flush: false
+  num_workers: <%= get_env(name="NUM_WORKERS", default="4") %>
+  # Gives jobs of a crashed worker to another one.
+  reaper:
+    age_minutes: 10
+  retention:
+    completed_days: 1
+    failed_days: 30
+
+database:
+  uri: <%= get_env(name="DATABASE_URL") %>
+  enable_logging: false
+  connect_timeout: 5000
+  idle_timeout: 500
+  min_connections: 1
+  max_connections: <%= get_env(name="DB_MAX_CONNECTIONS", default="10") %>
+  auto_migrate: <%= get_env(name="DB_AUTO_MIGRATE", default="true") %>
+  # Dangerous: these two delete all data at startup.
+  dangerously_truncate: false
+  dangerously_recreate: false
+
+auth:
+  session:
+    secret: '<%= get_env(name="SESSION_SECRET") %>'
+    sign_in_path: /sign-in
+
+# `cargo loco start --all` runs these. Run only one scheduler per installation.
+scheduler:
+  output: stdout
+  jobs:
+    sweep:
+      run: "sweep"
+      schedule: "0 * * * * *" # every minute, first field is seconds
+
+settings:
+  base_url: '<%= get_env(name="BASE_URL") %>'
+  git_dir: '<%= get_env(name="GIT_DIR_PATH", default="/var/lib/rootline/git") %>'
+  # Allows a folder on this machine as a repository.
+  allow_local_repos: false
+  signal_retention_days: 90
+  # Your secrets and notification channels. See docs/SETUP.md for examples.
+  # Careful: Loco also runs template tags inside comments, so do not comment them out, delete them.
+  secrets: {}
+  notifications: []

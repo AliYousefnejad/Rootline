@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+{% block title %}{{ title }} · Rootline{% endblock %}
+{% block main %}
+<p class="muted">{{ project }} · {{ environment }}{% if regression_of %} · <span class="tag bad">regression</span> of <a href="/incidents/{{ regression_of }}">incident {{ regression_of }}</a>{% endif %}</p>
+<h1>{{ title }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<dl>
+  <div><dt>Status</dt><dd>{% if open %}Open{% else %}Resolved {{ resolved_at }}{% endif %}</dd></div>
+  <div><dt>Count</dt><dd>{{ count }}</dd></div>
+  <div><dt>First seen</dt><dd>{{ first_seen }}</dd></div>
+  <div><dt>Last seen</dt><dd>{{ last_seen }}</dd></div>
+  {% if fix_commit %}<div><dt>Fixed in</dt><dd><code>{{ fix_commit | truncate(length=10, end="") }}</code></dd></div>{% endif %}
+</dl>
+
+<h2>Suspect code</h2>
+{% if confidence == "exact" %}<p class="muted">The error named this commit.</p>
+{% elif confidence == "inferred" %}<p class="muted">Commit inferred from the deployment that was live at that time.</p>
+{% elif confidence == "ambiguous" %}<p class="warn">The error happened during a deployment. Any of these commits may be the one that ran.</p>
+{% endif %}
+{% if not evidence %}<p class="muted">Not collected yet. Reload in a moment.</p>{% endif %}
+{% if evidence and evidence.note %}<p class="warn">{{ evidence.note }}</p>{% endif %}
+{% if evidence %}
+{% for place in evidence.places %}
+<section class="place">
+  <h3>
+    {% if place.path %}{% if place.line_url %}<a href="{{ place.line_url }}" rel="noreferrer">{{ place.path }}{% if place.line %}:{{ place.line }}{% endif %}</a>{% else %}{{ place.path }}{% if place.line %}:{{ place.line }}{% endif %}{% endif %} at {% endif %}
+    {% if place.commit_url %}<a href="{{ place.commit_url }}" rel="noreferrer"><code>{{ place.commit | truncate(length=10, end="") }}</code></a>{% else %}<code>{{ place.commit | truncate(length=10, end="") }}</code>{% endif %}
+  </h3>
+  {% if place.code | length > 0 %}
+  <pre>{% for l in place.code %}<span class="line{% if l.number == place.line %} hit{% endif %}"><i>{{ l.number }}</i>{{ l.text }}
+</span>{% endfor %}</pre>
+  {% endif %}
+  {% if place.recent_commits | length > 0 %}
+  <h4>Recent changes to this file</h4>
+  <ul>
+  {% for c in place.recent_commits %}<li><code>{{ c.sha | truncate(length=10, end="") }}</code> {{ c.subject }} <span class="muted">{{ c.author }}, {{ c.date | truncate(length=10, end="") }}</span></li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endfor %}
+{% endif %}
+
+{% if signal and signal.frames | length > 0 %}
+<details>
+  <summary>Stack trace ({{ signal.frames | length }} frames, latest call first)</summary>
+  <ol class="frames">
+  {% for f in signal.frames %}<li{% if not f.in_app %} class="muted"{% endif %}>{{ f.file }}{% if f.line %}:{{ f.line }}{% endif %}{% if f.function %} in <code>{{ f.function }}</code>{% endif %}</li>{% endfor %}
+  </ol>
+</details>
+{% endif %}
+{% if signal and signal.url %}<p><a href="{{ signal.url }}" rel="noreferrer">Open the latest event in its source</a></p>{% endif %}
+
+{% if notifications | length > 0 %}
+<h2>Notifications</h2>
+<ul>{% for n in notifications %}<li>{{ n.channel }}: {{ n.status }}{% if n.error %} <span class="muted">({{ n.error }})</span>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if open %}
+<h2>Resolve</h2>
+<form method="post" action="/incidents/{{ id }}/resolve">
+  <label>Fix commit (optional) <input name="fix_commit" placeholder="SHA or branch" autocomplete="off"></label>
+  <button>Mark as resolved</button>
+  <p class="muted">With a fix commit, errors from servers still running older code do not count as a regression.</p>
+</form>
+{% endif %}
+{% endblock %}

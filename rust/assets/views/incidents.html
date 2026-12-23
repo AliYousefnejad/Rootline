@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block title %}Incidents · Rootline{% endblock %}
+{% block main %}
+<h1>{{ status | capitalize }} incidents</h1>
+{% if rows | length == 0 %}
+<p class="muted">{% if status == "open" %}Nothing is open.{% else %}Nothing has been resolved yet.{% endif %}</p>
+{% else %}
+<div class="scroll">
+<table>
+  <thead><tr><th>Error</th><th>Project</th><th class="number">Count</th><th>Last seen</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr>
+    <td><a href="/incidents/{{ row.id }}">{{ row.title }}</a>{% if row.regression %} <span class="tag bad">regression</span>{% endif %}</td>
+    <td>{{ row.project }} <span class="muted">{{ row.environment }}</span></td>
+    <td class="number">{{ row.count }}</td>
+    <td class="muted nowrap">{{ row.last_seen }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if rows | length == limit %}<p class="muted">Showing the {{ limit }} most recent.</p>{% endif %}
+{% endif %}
+{% endblock %}

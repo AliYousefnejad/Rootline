@@ -1,0 +1,13 @@
+# Copy to config/development.local.yaml, which git ignores. Values here win.
+settings:
+  notifications:
+    - type: telegram
+      name: my-telegram
+      bot_token: 'PASTE_THE_TOKEN_FROM_BOTFATHER'
+      chat_id: 'PASTE_YOUR_CHAT_ID'
+    # - type: slack
+    #   name: team-slack
+    #   webhook_url: 'https://hooks.slack.com/services/...'
+    # - type: webhook
+    #   name: my-script
+    #   url: 'http://localhost:9000/hook'

@@ -1,0 +1,71 @@
+# Test settings. Personal overrides go in config/test.local.yaml (ignored by git).
+# Reference: https://loco.rs/docs/reference/configuration/
+
+logger:
+  enable: false
+  pretty_backtrace: false
+  level: <%= get_env(name="LOG_LEVEL", default="debug") %>
+  format: compact
+
+server:
+  port: <%= get_env(name="PORT", default="5150") %>
+  binding: <%= get_env(name="BINDING", default="localhost") %>
+  # An https:// address also makes the session cookie "Secure".
+  host: http://localhost
+  middlewares:
+    static:
+      enable: true
+      must_exist: true
+      folder:
+        uri: "/static"
+        path: "assets/static"
+      fallback: "assets/static/404.html"
+    # Refuses form posts that come from another site.
+    forgery_protection:
+      enable: true
+      exempt:
+        - /api/
+
+workers:
+  # Jobs run at once, inside the request, so tests need no waiting.
+  mode: ForegroundBlocking
+
+queue:
+  kind: Postgres
+  uri: <%= get_env(name="TEST_DATABASE_URL", default="postgres://rootline:rootline@localhost:5432/rootline_test") %>
+  dangerously_flush: false
+  num_workers: <%= get_env(name="NUM_WORKERS", default="4") %>
+  # Gives jobs of a crashed worker to another one.
+  reaper:
+    age_minutes: 10
+  retention:
+    completed_days: 1
+    failed_days: 30
+
+database:
+  uri: <%= get_env(name="TEST_DATABASE_URL", default="postgres://rootline:rootline@localhost:5432/rootline_test") %>
+  enable_logging: false
+  connect_timeout: 5000
+  idle_timeout: 500
+  min_connections: 1
+  max_connections: <%= get_env(name="DB_MAX_CONNECTIONS", default="10") %>
+  auto_migrate: true
+  # Dangerous: these two delete all data at startup.
+  dangerously_truncate: true
+  dangerously_recreate: true
+
+auth:
+  session:
+    secret: 'only-for-local-use-only-for-local-use-only'
+    sign_in_path: /sign-in
+
+settings:
+  base_url: '<%= get_env(name="BASE_URL", default="http://localhost:5150") %>'
+  git_dir: 'target/test-git'
+  # Allows a folder on this machine as a repository.
+  allow_local_repos: true
+  signal_retention_days: 90
+  secrets:
+    test_ingest: test-ingest-secret
+    test_deploy: test-deploy-token
+  notifications: []

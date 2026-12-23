@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/*"]
+members = ["migration", "crates/*"]
 resolver = "3"
 
 [workspace.package]
@@ -15,6 +15,18 @@ unsafe_code = "forbid"
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
 
+[package]
+name = "rootline"
+version = "0.1.0"
+edition = "2024"
+publish = false
+default-run = "rootline-cli"
+license = "MIT"
+rust-version = "1.94"
+
+[lints]
+workspace = true
+
 [workspace.dependencies]
 loco-rs = { version = "1.4", default-features = false }
 async-trait = "0.1"
@@ -24,3 +36,43 @@ serde_json = "1"
 thiserror = "2"
 tokio = { version = "1.45", default-features = false }
 tracing = "0.1"
+
+[dependencies]
+rootline-git = { path = "crates/git" }
+rootline-notify = { path = "crates/notify" }
+rootline-signal = { path = "crates/signal" }
+migration = { path = "migration" }
+loco-rs = { workspace = true, features = ["auth_session", "cli", "with-db", "worker", "db-postgres"] }
+async-trait.workspace = true
+axum = "0.8"
+chrono.workspace = true
+sea-orm = { version = "2.0", features = ["sqlx-postgres", "runtime-tokio-rustls", "macros"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+tracing.workspace = true
+uuid = { version = "1.6", features = ["v4"] }
+
+[[bin]]
+name = "rootline-cli"
+path = "src/bin/main.rs"
+
+[dev-dependencies]
+# `testing-core` leaves out the HTML selector assertions (`assert_css_*`);
+# switch to `testing` to get them, at the cost of a slower first `cargo test`.
+loco-rs = { workspace = true, features = ["testing-core"] }
+serial_test = { version = "3.1.1" }
+axum-test = "17.3.0"
+tokio = { workspace = true, features = ["macros", "net", "sync"] }
+rootline-signal = { path = "crates/signal" }
+tempfile = "3"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+
+# Dependencies build without debug info. Your own crates keep it, so
+# breakpoints and backtraces in app code work as before; this roughly halves
+# the size of target/.
+[profile.dev.package."*"]
+debug = false

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Rootline{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{% block nav %}
+<header>
+  <a class="brand" href="/">Rootline</a>
+  <nav><a href="/">Open</a> <a href="/?status=resolved">Resolved</a></nav>
+  <form method="post" action="/sign-out"><button class="plain">Sign out</button></form>
+</header>
+{% endblock %}
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

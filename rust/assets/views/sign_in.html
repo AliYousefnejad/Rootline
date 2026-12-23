@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block title %}Sign in · Rootline{% endblock %}
+{% block nav %}{% endblock %}
+{% block main %}
+<form class="sign-in" method="post" action="/sign-in">
+  <h1>Rootline</h1>
+  {% if failed %}<p class="error" role="alert">Wrong email or password.</p>{% endif %}
+  <label>Email <input type="email" name="email" autocomplete="username" required autofocus></label>
+  <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+  <button>Sign in</button>
+</form>
+{% endblock %}
