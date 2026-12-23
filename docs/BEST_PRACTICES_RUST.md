@@ -49,6 +49,34 @@ Researched 2026-12-23. "Docs" items come from the linked page. "Our rule" items 
 - Docs ([cargo-audit](https://github.com/rustsec/rustsec/tree/main/cargo-audit)): `cargo audit` reports known vulnerabilities.
 - Our rule: run it in CI.
 
+## Loco
+Version 1.4.0, edition 2024, minimum Rust 1.94 ([Cargo.toml](https://docs.rs/crate/loco-rs/latest/source/Cargo.toml)).
+
+### Layout and config
+- Docs ([database how-to](https://loco.rs/docs/how-to/add-a-database/)): models in `src/models/`; `_entities/` is generated, never edit it; migrations live in a sibling `migration` crate.
+- Docs ([workers](https://loco.rs/docs/how-to/add-worker/)): workers in `src/workers/`.
+- Docs ([configuration](https://loco.rs/docs/reference/configuration/)): YAML in `config/`; read secrets with `get_env`; set `LOCO_ENV=production`.
+- Our rule: one Loco app with a folder per module. Split into crates only if needed (the docs describe no modular pattern).
+
+### Database
+- The ORM is SeaORM 2.0, so use it instead of direct `sqlx` queries. The `.sqlx` rule above does not apply.
+- Docs ([deploy](https://loco.rs/docs/how-to/deploy/)): run `cargo loco db migrate` as a release step; no auto-migrate with several instances.
+- Our rule: partial unique indexes and upserts may need raw SQL. Not yet verified.
+
+### Background jobs
+- Docs ([queue backends](https://loco.rs/docs/how-to/choose-queue-backend/), [model](https://loco.rs/docs/explanation/background-processing-model/)): the Postgres queue uses table `pg_loco_queue` and `SKIP LOCKED`.
+- Reclaiming jobs from a crashed worker is off unless `queue.reaper.age_minutes` is set. Cleanup needs `queue.retention`.
+- Not documented in the pages read: automatic retry and backoff, unique jobs, enqueueing inside your own transaction.
+- Our rule: jobs are idempotent; enqueue after commit; a scheduled sweep re-enqueues signals left unprocessed.
+
+### Webhooks
+- Docs ([verify webhooks](https://loco.rs/docs/how-to/verify-webhooks/)): `SignedWebhook` checks the raw body in constant time, must be the last extractor, and answers 401 on a bad signature.
+- Our rule: check that Sentry's header and format fit it; otherwise verify the raw bytes ourselves.
+
+### Errors, testing, scheduler
+- Docs ([errors](https://loco.rs/docs/how-to/handle-errors/)): return `loco_rs::Result`.
+- Docs ([request tests](https://loco.rs/docs/how-to/request-tests/)): use the `testing` feature; `ForegroundBlocking` workers in test config.
+- Docs ([scheduler](https://loco.rs/docs/how-to/schedule-jobs/)): schedules are in UTC. Our rule: run one scheduler process.
+
 ## Not yet researched
-The chosen framework is Loco. Its docs have not been read; the database and worker rules above may change once they are.
-Verify these before writing the related code: webhook signature verification (Sentry), the HTTP client for Telegram, the git library, axum graceful shutdown, sqlx transactions.
+Verify before writing the related code: Sentry's webhook signature, the HTTP client for Telegram, the git library, SeaORM raw SQL and transactions.

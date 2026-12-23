@@ -13,6 +13,8 @@ erDiagram
     bigint id PK
     text name UK
     text repo_url
+    text git_host
+    text git_credential_ref
     text ingest_secret_ref
   }
   deployments {
@@ -61,14 +63,6 @@ erDiagram
     int attempts
     timestamptz sent_at
   }
-  jobs {
-    bigint id PK
-    text type
-    jsonb payload
-    int attempts
-    timestamptz run_at
-    timestamptz locked_at
-  }
 ```
 
 ## Constraints and indexes
@@ -78,11 +72,11 @@ CREATE UNIQUE INDEX incidents_one_open
 CREATE UNIQUE INDEX signals_once ON signals (project_id, source, external_id);
 CREATE INDEX signals_by_incident ON signals (incident_id, occurred_at DESC);
 CREATE INDEX deployments_by_time ON deployments (project_id, environment, started_at DESC);
-CREATE INDEX jobs_ready ON jobs (run_at) WHERE locked_at IS NULL;
+CREATE INDEX signals_unprocessed ON signals (id) WHERE processed_at IS NULL;
 ```
 
 ## Notes
 - `signals.incident_id` is empty until the worker processes the signal.
 - Every signal is stored at first, so retries stay safe. A retention job trims old payloads later.
-- A job whose `locked_at` is too old is released, so a crashed worker loses nothing.
+- The job queue tables belong to the framework and are not modelled here.
 - Channel settings live in configuration, not in the database.

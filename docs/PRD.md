@@ -13,7 +13,7 @@ Make that work easier: notice a problem early, and arrive at the relevant code w
 1. **Root cause:** receive errors, group them into incidents, show the deployed commit, suspect lines and recent changes.
 2. **Detection:** more connectors, spike rules, alerts for new and unhandled incidents.
 3. **Many projects:** several codebases and repos, following a failure across services.
-4. **AI hotfix:** AI analyses an incident and opens a draft merge request for a human to review.
+4. **AI hotfix:** AI analyses an incident and opens a draft pull request (GitHub) or merge request (GitLab) for a human to review.
 
 ## Notifications
 - Telegram first.
@@ -30,7 +30,7 @@ Make that work easier: notice a problem early, and arrive at the relevant code w
 - It never merges or deploys code, and never changes production.
 
 ## Stage 1 scope (proposed)
-One error source (Sentry), one git host (GitHub), one environment. Telegram notifications. No AI.
+One error source (Sentry), any git repository (GitHub, GitLab, including self-hosted, or a plain git server), one environment. Telegram notifications. No AI.
 
 ## Open questions
 - Which error source comes first?
