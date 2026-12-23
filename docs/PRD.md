@@ -1,0 +1,37 @@
+# Rootline: Product Requirements (draft 1)
+
+## Problem
+Developers and maintainers check several tools (Sentry, Grafana, Graylog, Laravel Telescope) to find problems. Errors pile up, sometimes unnoticed for about two weeks. For each one they then search the codebase, work out the architecture, find the root cause, fix it and merge.
+
+## Users
+Developers and maintainers of a project.
+
+## Goal
+Make that work easier: notice a problem early, and arrive at the relevant code with the evidence already collected.
+
+## Features by stage
+1. **Root cause:** receive errors, group them into incidents, show the deployed commit, suspect lines and recent changes.
+2. **Detection:** more connectors, spike rules, alerts for new and unhandled incidents.
+3. **Many projects:** several codebases and repos, following a failure across services.
+4. **AI hotfix:** AI analyses an incident and opens a draft merge request for a human to review.
+
+## Notifications
+- Telegram first.
+- Channels are configurable: adding a channel's settings is enough for notifications to go there too, with no code change.
+- Proposed default, not yet confirmed: notify on a new incident, a regression or a sudden spike, not on every repeat.
+
+## Success measures
+- From opening an incident to seeing the suspect file and line: under 2 minutes.
+- A new incident is notified within 5 minutes, so none sits unnoticed for days.
+- The suspect location is right for at least 7 of 10 test incidents.
+
+## Non-goals
+- It does not replace Sentry, Grafana or Graylog: it does not collect metrics or store all logs.
+- It never merges or deploys code, and never changes production.
+
+## Stage 1 scope (proposed)
+One error source (Sentry), one git host (GitHub), one environment. Telegram notifications. No AI.
+
+## Open questions
+- Which error source comes first?
+- Who receives the notifications for each project?

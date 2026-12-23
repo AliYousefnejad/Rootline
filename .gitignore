@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# Rust
+target/
+
+# Laravel
+vendor/
+node_modules/
+/laravel/storage/*.key
+
+# logs and editors
+*.log
+.idea/
+.vscode/
