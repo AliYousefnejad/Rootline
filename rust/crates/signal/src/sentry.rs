@@ -9,6 +9,10 @@ use http::HeaderMap;
 use serde_json::Value;
 use sha2::Sha256;
 
+/// 1970 to 9999. Outside of it the value is broken, for example milliseconds sent as seconds.
+const PLAUSIBLE_TIME: std::ops::Range<i64> = 0..253_402_300_800;
+const MAX_ID: usize = 200;
+const MAX_URL: usize = 2000;
 const MAX_TITLE: usize = 500;
 const MAX_TYPE: usize = 200;
 const MAX_LOCATION: usize = 500;
@@ -58,6 +62,8 @@ impl Connector for Sentry {
 
 fn to_signal(event: &Value) -> Result<Signal, SignalError> {
     let external_id = text(&event["event_id"])
+        .map(|id| clip(id, MAX_ID))
+        .filter(|id| !id.is_empty())
         .ok_or_else(|| SignalError::Invalid("event_id is missing".into()))?;
 
     // Chained exceptions are listed cause first; the last one is the one finally raised.
@@ -75,7 +81,7 @@ fn to_signal(event: &Value) -> Result<Signal, SignalError> {
         .unwrap_or_else(|| "message".into());
 
     Ok(Signal {
-        external_id: external_id.to_string(),
+        external_id,
         environment: clip(
             text(&event["environment"])
                 .or_else(|| tag(event, "environment"))
@@ -92,7 +98,7 @@ fn to_signal(event: &Value) -> Result<Signal, SignalError> {
         url: text(&event["web_url"])
             // The link is shown to people, so `javascript:` and the like must not get through.
             .filter(|url| url.starts_with("https://") || url.starts_with("http://"))
-            .map(str::to_string),
+            .map(|url| clip(url, MAX_URL)),
     })
 }
 
@@ -141,6 +147,7 @@ fn occurred_at(event: &Value) -> Option<DateTime<Utc>> {
             #[allow(clippy::cast_possible_truncation)]
             DateTime::from_timestamp_micros((seconds * 1e6).round() as i64)
         })
+        .filter(|time| PLAUSIBLE_TIME.contains(&time.timestamp()))
 }
 
 /// Finds a tag written as `["key", "value"]` or `{"key": ..., "value": ...}`.
@@ -323,7 +330,12 @@ mod tests {
             }
         }
         let before = Utc::now();
-        let signal = parse_event(&json!({ "event_id": "1", "timestamp": 1e300 }));
+        // The second one is in milliseconds, the last one is before 1970.
+        for time in [json!(1e300), json!(1_768_473_000_500_u64), json!(-5)] {
+            let signal = parse_event(&json!({ "event_id": "1", "timestamp": time }));
+            assert!(signal.occurred_at >= before, "{time}");
+        }
+        let signal = parse_event(&json!({ "event_id": "1", "datetime": "1900-01-01T00:00:00Z" }));
         assert!(signal.occurred_at >= before);
         assert_eq!(signal.exception_type, "message");
         assert_eq!(signal.environment, "production");

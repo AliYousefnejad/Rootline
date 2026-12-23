@@ -31,8 +31,8 @@ static KEY_VALUE: LazyLock<Regex> = LazyLock::new(|| {
         (?:
             \[masked\]                          # already masked, keep what follows
           | \\" [^"]* (?:"|$)                   # quoted inside an escaped JSON string
-          | "  (?: [^"\\] | \\. )* (?:"|$)      # a cut-off title may lack the closing quote
-          | '  (?: [^'\\] | \\. )* (?:'|$)
+          | "  (?: [^"\\] | \\. )* (?:"|\\?$)   # a cut-off title may lack the closing quote
+          | '  (?: [^'\\] | \\. )* (?:'|\\?$)
           | [^\s&:=>] [^\s&]*
         )"#,
     )

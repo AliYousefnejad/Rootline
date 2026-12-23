@@ -27,7 +27,7 @@ pub(crate) fn compose(message: &Message, limit: usize) -> String {
     if let Some(location) = &message.location {
         details.push(short(location, MAX_LOCATION));
     }
-    if let Some(commit) = message.commit.as_deref().map(str::trim)
+    if let Some(commit) = message.commit.as_deref().map(one_line)
         && !commit.is_empty()
     {
         let sha: String = commit.chars().take(SHORT_SHA).collect();

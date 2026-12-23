@@ -147,9 +147,11 @@ fn split_port(address: &str) -> Result<(&str, Option<u16>)> {
         None => Ok((address, None)),
         Some(at) => {
             let (host, port) = address.split_at(after_brackets + at);
-            let port = port[1..]
-                .parse()
-                .map_err(|_| GitError::Invalid("invalid port in URL"))?;
+            // `parse` alone would accept `+80`.
+            let port = Some(&port[1..])
+                .filter(|port| port.bytes().all(|b| b.is_ascii_digit()))
+                .and_then(|port| port.parse().ok())
+                .ok_or(GitError::Invalid("invalid port in URL"))?;
             Ok((host, Some(port)))
         }
     }
@@ -224,6 +226,7 @@ mod tests {
             "https://github.com",
             "https:///o/r",
             "https://host:notaport/r",
+            "https://host:+80/r",
             "ssh://git:pass@host/r",
             "ssh://-oProxyCommand=id/r",
             "ssh://git@-oProxyCommand=id/r",

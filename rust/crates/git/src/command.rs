@@ -162,11 +162,13 @@ impl Git {
         if truncated {
             stdout.pop();
         }
-        let mut stderr = String::from_utf8_lossy(&stderr).trim().to_owned();
+        let mut stderr = String::from_utf8_lossy(&stderr).into_owned();
         if let Some(secret) = &self.secret {
             // Git does not print it, but a server message could echo it.
+            // Before trimming, or a token that ends in a space would no longer match.
             stderr = stderr.replace(secret.as_str(), "[redacted]");
         }
+        let mut stderr = stderr.trim().to_owned();
         if let Some((end, _)) = stderr.char_indices().nth(ERROR_CHARS) {
             stderr.truncate(end);
         }
