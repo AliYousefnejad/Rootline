@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Tries Rootline locally with made-up data. Needs: git, curl, openssl, and Rootline running.
+# Works with either version, whichever is running.
 #   scripts/demo.sh setup        create a sample repository, a project and a user
 #   scripts/demo.sh error [N]    send N identical errors (default 1)
 #   scripts/demo.sh deploy       commit a change to the sample repository and report the deployment
@@ -7,7 +8,7 @@ set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 base=${BASE_URL:-http://localhost:5150}
-repo=$root/rust/data/demo-shop
+repo=${TMPDIR:-/tmp}/rootline-demo-shop
 file=app/Services/PaymentService.php
 
 commit() {
@@ -51,7 +52,7 @@ export -f send_one
 export base
 
 if [ $# -gt 0 ] && ! curl -fs -o /dev/null "$base/_health"; then
-  echo "Rootline is not running at $base. Start it with: cd rust && cargo loco start --all" >&2
+  echo "Rootline is not running at $base. Start it with rust: cargo loco start --all, or laravel: ./dev" >&2
   exit 1
 fi
 
@@ -61,9 +62,16 @@ case ${1:-} in
       git init -q -b main "$repo"
       commit "Add payment service"
     fi
-    cd "$root/rust"
-    cargo loco task project_create name:demo-shop "repo:$repo" host:plain ingest_secret:demo_ingest deploy_token:demo_deploy
-    cargo loco task user_create email:demo@example.com
+    # Only the Laravel version answers with a session cookie of this name.
+    if curl -s -o /dev/null -D - "$base/sign-in" | grep -qi '^set-cookie: rootline'; then
+      cd "$root/laravel"
+      php artisan project:create demo-shop "$repo" --ingest-secret=demo_ingest --deploy-token=demo_deploy
+      php artisan user:create demo@example.com
+    else
+      cd "$root/rust"
+      cargo loco task project_create name:demo-shop "repo:$repo" host:plain ingest_secret:demo_ingest deploy_token:demo_deploy
+      cargo loco task user_create email:demo@example.com
+    fi
     deploy
     ;;
   error)
@@ -74,5 +82,5 @@ case ${1:-} in
     commit "Change payment service ($(date +%H:%M:%S))"
     deploy
     ;;
-  *) sed -n '2,5p' "$0"; exit 1 ;;
+  *) sed -n '2,6p' "$0"; exit 1 ;;
 esac
