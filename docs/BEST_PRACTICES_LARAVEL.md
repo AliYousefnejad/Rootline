@@ -7,7 +7,7 @@ Docs ([releases](https://laravel.com/docs/releases)): Laravel 13, PHP 8.3 or hig
 
 ## Queues
 - Docs ([queues](https://laravel.com/docs/queues)): jobs get one attempt by default; the worker `--timeout` must be shorter than `retry_after`; `ShouldBeUnique` and `WithoutOverlapping` need a lock-capable cache; jobs can be dispatched after commit; restart workers on deploy and run them under a process monitor.
-- Our rule: database queue, explicit tries and backoff, `afterCommit()`.
+- Our rule: database queue, explicit tries and backoff. Jobs are dispatched after the transaction, and the `sweep` command repairs what was never queued. A job's timeout stays below `retry_after`.
 
 ## Database
 - Docs ([queries](https://laravel.com/docs/queries)): `upsert` needs a primary or unique index on the conflict columns.
@@ -34,4 +34,4 @@ Docs ([releases](https://laravel.com/docs/releases)): Laravel 13, PHP 8.3 or hig
 
 ## Structure
 - Docs ([structure](https://laravel.com/docs/structure)): no required class locations and no modular-monolith guidance.
-- Our rule: one namespace per module under `app/Modules`.
+- Our rule: self-contained modules under `app/Modules`, everything else in Laravel's usual folders.

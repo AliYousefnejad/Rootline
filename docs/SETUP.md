@@ -1,9 +1,19 @@
 # Connect a project
 
-Examples use a project called `shop`. Project names may contain `a-z`, `0-9`, `-` and `_`.
+The steps are the same for both versions, only settings and commands differ. Examples use a project called `shop`. Project names may contain `a-z`, `0-9`, `-` and `_`.
 
 ## 1. Secrets
-Secrets live in the config, usually filled from environment variables. Projects refer to them by name. In `rust/config/production.yaml` (or `development.local.yaml`, which git ignores):
+Secrets live in the config, usually filled from environment variables. Projects refer to them by name.
+
+**Laravel:** add variables to `laravel/.env`. `ROOTLINE_SECRET_SHOP_SENTRY` becomes the secret `shop_sentry`.
+
+```sh
+ROOTLINE_SECRET_SHOP_SENTRY=...
+ROOTLINE_SECRET_SHOP_DEPLOY=...
+ROOTLINE_SECRET_SHOP_GIT=...      # private repositories only
+```
+
+**Rust:** in `rust/config/production.yaml` (or `development.local.yaml`, which git ignores):
 
 ```yaml
 settings:
@@ -23,6 +33,12 @@ Restart Rootline after changing the config.
 
 ## 2. Create the project
 ```sh
+# Laravel
+cd laravel
+php artisan project:create shop https://gitlab.com/you/shop.git --host=gitlab \
+  --ingest-secret=shop_sentry --deploy-token=shop_deploy --git-credential=shop_git
+
+# Rust
 cd rust
 cargo loco task project_create name:shop repo:https://gitlab.com/you/shop.git host:gitlab \
   ingest_secret:shop_sentry deploy_token:shop_deploy git_credential:shop_git
@@ -52,6 +68,9 @@ curl -fsS https://YOUR-ROOTLINE/api/projects/shop/deployments \
 Send `started` before and `succeeded` or `failed` after. Errors in between are marked ambiguous, because old and new code both run then. If you only send `succeeded`, Rootline cannot see that window. `environment` must match the name Sentry uses.
 
 ## 5. Notifications
+**Laravel:** set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, `SLACK_WEBHOOK_URL` or `NOTIFY_WEBHOOK_URL` in `.env`. For more than one chat, add entries in `config/rootline.php`.
+
+**Rust:**
 ```yaml
 settings:
   notifications:
@@ -67,11 +86,23 @@ Every channel in the list gets every new incident and regression. For Telegram, 
 
 ## 6. Users
 ```sh
-cargo loco task user_create email:you@example.com
+php artisan user:create you@example.com           # Laravel
+cargo loco task user_create email:you@example.com  # Rust
 ```
 This prints a random password. There is no public registration.
 
+## 7. Automatic fixes (optional)
+See [FIXES.md](FIXES.md).
+
 ## Production notes
+Put a reverse proxy with HTTPS in front.
+
+**Laravel**
+- Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` (with `https://`), `APP_KEY`, `SESSION_SECURE_COOKIE=true` and `ALLOW_LOCAL_REPOS=false`. Run `php artisan optimize` after every change of `.env`.
+- Keep `php artisan queue:work` running with a process manager such as systemd or Supervisor, and restart it on every deploy with `php artisan queue:restart`. Run `php artisan schedule:run` from cron every minute.
+- Behind a proxy, configure [trusted proxies](https://laravel.com/docs/requests#configuring-trusted-proxies), or the sign-in limit counts all visitors as one.
+
+**Rust**
 - Set `LOCO_ENV=production`, `DATABASE_URL`, `BASE_URL` (with `https://`), `SESSION_SECRET` (`openssl rand -hex 32`) and `GIT_DIR_PATH`.
-- Put a reverse proxy with HTTPS in front, and rate-limit `/sign-in` there.
+- Rate-limit `/sign-in` in the proxy. The Laravel version does this itself.
 - `start --all` runs the server, worker and scheduler in one process. Run only one scheduler.
