@@ -1,0 +1,18 @@
+# PostgreSQL for local development. Not for production: the password is public.
+services:
+  postgres:
+    image: postgres:18
+    ports: ["127.0.0.1:5432:5432"]
+    environment:
+      POSTGRES_USER: rootline
+      POSTGRES_PASSWORD: rootline
+      POSTGRES_DB: rootline_development
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./scripts/create-test-db.sql:/docker-entrypoint-initdb.d/test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rootline"]
+      interval: 2s
+      retries: 20
+volumes:
+  postgres:
